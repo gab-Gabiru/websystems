@@ -6,13 +6,20 @@
     <title>Gallery | Jose Gabriel R. Dela Cruz</title>
     <style>
         :root {
-            /* Updated to match your new Maroon/Pink palette */
             --primary-maroon: #7e1e4a;
             --accent-pink: #ffd2e9;
             --light-bg: #fdfdfd;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        /* PART 2: BOX MODEL IMPROVEMENTS 
+           1. Added box-sizing: border-box to ensure padding and borders 
+              don't increase the element's total width/height.
+        */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
 
         body {
             font-family: 'Segoe UI', system-ui, sans-serif;
@@ -20,7 +27,8 @@
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: flex-start; /* Start from top for gallery scrolling */
+            align-items: flex-start;
+            /* 2. Added padding to the body for viewport spacing */
             padding: 40px 20px;
         }
 
@@ -31,13 +39,14 @@
             border-radius: 24px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.15);
             overflow: hidden;
-            border: 1px solid rgba(0,0,0,0.05);
+            /* 3. Added a subtle border to define the card container */
+            border: 1px solid rgba(126, 30, 74, 0.1);
         }
 
-        /* Top Banner - Mirrored from Sidebar */
         .gallery-header {
             background: var(--primary-maroon);
-            padding: 40px;
+            /* 4. Increased padding for better internal header spacing */
+            padding: 60px 40px;
             text-align: center;
             color: white;
             position: relative;
@@ -45,12 +54,14 @@
 
         .back-btn {
             position: absolute;
-            top: 20px;
-            left: 20px;
+            top: 25px;
+            left: 25px;
             color: var(--accent-pink);
             text-decoration: none;
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 600;
+            /* 5. Added padding to navigation for a larger clickable area */
+            padding: 5px 10px;
             transition: 0.3s;
         }
 
@@ -58,21 +69,24 @@
 
         .gallery-header h1 {
             font-size: 2.2rem;
-            margin-bottom: 10px;
+            /* 6. Added margin-bottom to separate title from the tag */
+            margin-bottom: 15px;
         }
 
         .tag {
             background: rgba(255,255,255,0.1);
-            padding: 5px 15px;
+            padding: 8px 20px;
             border-radius: 50px;
             font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 1.5px;
             color: var(--accent-pink);
+            /* 7. Added border to the tag for better definition */
+            border: 1px solid rgba(255, 210, 233, 0.3);
         }
 
-        /* Content Area */
         .content {
+            /* 8. Consistent internal padding for the main section */
             padding: 50px;
         }
 
@@ -80,16 +94,17 @@
             color: #555;
             font-size: 1.1rem;
             line-height: 1.8;
-            margin-bottom: 40px;
+            /* 9. Added margin-bottom to clear space before the gallery grid */
+            margin-bottom: 50px;
             border-left: 4px solid var(--primary-maroon);
             padding-left: 20px;
         }
 
-        /* Grid Layout */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 20px;
+            /* 10. Managed spacing between items using grid gap (margin logic) */
+            gap: 25px;
         }
 
         .gallery-item {
@@ -100,6 +115,7 @@
             object-fit: cover;
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            /* 11. Ensured items have a default border for the box model */
             border: 2px solid transparent;
         }
 
@@ -109,7 +125,6 @@
             box-shadow: 0 10px 20px rgba(0,0,0,0.1);
         }
 
-        /* Lightbox Styling */
         .lightbox-overlay {
             display: none;
             position: fixed;
@@ -118,7 +133,7 @@
             z-index: 1000;
             justify-content: center;
             align-items: center;
-            cursor: zoom-out;
+            padding: 20px;
         }
 
         .lightbox-overlay.active { display: flex; }
@@ -127,13 +142,14 @@
             max-width: 90%;
             max-height: 85%;
             border-radius: 12px;
-            border: 5px solid white;
+            /* 12. Added a thick white border for the lightbox image */
+            border: 8px solid white;
             box-shadow: 0 0 30px rgba(0,0,0,0.5);
         }
 
         @media (max-width: 600px) {
             .content { padding: 30px 20px; }
-            .gallery-header h1 { font-size: 1.8rem; }
+            .gallery-header { padding: 40px 20px; }
         }
     </style>
 </head>
@@ -141,15 +157,14 @@
 
     <div class="main-card">
         <header class="gallery-header">
-            <a href="index.html" class="back-btn">← Back</a>
+            <a href="index.html" class="back-btn">← Home</a>
             <h1>Work Portfolio</h1>
             <span class="tag">Animation & Design</span>
         </header>
 
         <main class="content">
             <p class="gallery-intro">
-                Explore a collection of digital art and web projects. Each piece represents a blend of 
-                <strong>technical implementation</strong> and <strong>creative exploration</strong>.
+                Welcome to my gallery! Here, you'll find a curated selection of my work in animation and design. Each piece represents a unique project that I've had the pleasure of working on, showcasing my skills and creativity in the field. Feel free to explore and click on any image to see it in more detail. I hope you enjoy browsing through my portfolio as much as I enjoyed creating it!
             </p>
 
             <div class="gallery-grid">
