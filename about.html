@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Jose Gabriel R. Dela Cruz</title>
+    <style>
+        :root {
+            --primary-maroon: #7e1e4a;
+            --accent-pink: #ffd2e9;
+            --light-bg: #fdfdfd;
+        }
+
+        /* PART 2: BOX MODEL IMPROVEMENTS 
+           1. Added box-sizing: border-box to ensure padding and borders 
+              don't increase the element's total width/height.
+        */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, var(--accent-pink) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            /* 2. Added padding to the body for viewport spacing */
+            padding: 40px 20px;
+        }
+
+        .main-card {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+            /* 3. Added a subtle border to define the card container */
+            border: 1px solid rgba(126, 30, 74, 0.1);
+        }
+
+        .gallery-header {
+            background: var(--primary-maroon);
+            /* 4. Increased padding for better internal header spacing */
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            color: var(--accent-pink);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            /* 5. Added padding to navigation for a larger clickable area */
+            padding: 5px 10px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover { opacity: 0.8; transform: translateX(-3px); }
+
+        .gallery-header h1 {
+            font-size: 2.2rem;
+            /* 6. Added margin-bottom to separate title from the tag */
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent-pink);
+            /* 7. Added border to the tag for better definition */
+            border: 1px solid rgba(255, 210, 233, 0.3);
+        }
+
+        .content {
+            /* 8. Consistent internal padding for the main section */
+            padding: 50px;
+        }
+
+        .gallery-intro {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            /* 9. Added margin-bottom to clear space before the gallery grid */
+            margin-bottom: 50px;
+            border-left: 4px solid var(--primary-maroon);
+            padding-left: 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            /* 10. Managed spacing between items using grid gap (margin logic) */
+            gap: 25px;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 220px;
+            background-color: #eee;
+            border-radius: 16px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            /* 11. Ensured items have a default border for the box model */
+            border: 2px solid transparent;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            border-color: var(--primary-maroon);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(126, 30, 74, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .lightbox-overlay.active { display: flex; }
+
+        .lightbox-image {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 12px;
+            /* 12. Added a thick white border for the lightbox image */
+            border: 8px solid white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        @media (max-width: 600px) {
+            .content { padding: 30px 20px; }
+            .gallery-header { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <header class="gallery-header">
+            <a href="index.html" class="back-btn">← Home</a>
+            <h1>Work Portfolio</h1>
+            <span class="tag">Animation & Design</span>
+        </header>
+
+        <main class="content">
+            <p class="gallery-intro">
+                Welcome to my gallery! Here, you'll find a curated selection of my work in animation and design. Each piece represents a unique project that I've had the pleasure of working on, showcasing my skills and creativity in the field. Feel free to explore and click on any image to see it in more detail. I hope you enjoy browsing through my portfolio as much as I enjoyed creating it!
+            </p>ws
+
+            <div class="gallery-grid">
+                <img src="1.png" alt="Project 1" class="gallery-item">
+                <img src="2.png" alt="Project 2" class="gallery-item">
+                <img src="3.png" alt="Project 3" class="gallery-item">
+                <img src="4.png" alt="Project 4" class="gallery-item">
+                <img src="5.png" alt="Project 5" class="gallery-item">
+                <img src="6.jpg" alt="Project 6" class="gallery-item">
+                <img src="7.jpg" alt="Project 7" class="gallery-item">
+            </div>
+        </main>
+    </div>
+
+    <div class="lightbox-overlay" id="overlay">
+        <img src="" alt="Zoomed View" class="lightbox-image" id="lightboxImg">
+    </div>
+
+    <script>
+        const items = document.querySelectorAll('.gallery-item');
+        const overlay = document.getElementById('overlay');
+        const lbImg = document.getElementById('lightboxImg');
+
+        items.forEach(item => {
+            item.onclick = () => {
+                lbImg.src = item.src;
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            };
+        });
+
+        overlay.onclick = () => {
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+    </script>
+
+</body>
+</html>
